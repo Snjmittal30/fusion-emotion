@@ -1,0 +1,34 @@
+{
+  "fusion": "audio",
+  "method": "groupdro",
+  "protocol": "speaker",
+  "macro_f1_mean": 0.4413608258102766,
+  "macro_f1_std": 0.00259416930758227,
+  "uar_mean": 0.4477503123845673,
+  "uar_std": 0.0024152923224405928,
+  "modality_dropout": 0.0,
+  "n_test": 7442,
+  "seeds": 5,
+  "chosen": [
+    {
+      "lr": 0.001,
+      "strength": 10.0
+    },
+    {
+      "lr": 0.001,
+      "strength": 10.0
+    },
+    {
+      "lr": 0.0003,
+      "strength": 1.0
+    },
+    {
+      "lr": 0.001,
+      "strength": 0.1
+    },
+    {
+      "lr": 0.001,
+      "strength": 1.0
+    }
+  ]
+}

@@ -43,7 +43,7 @@ def test_file_name_parsing():
     assert data.parse_ravdess("03-01-08-01-02-01-12") is None
 
 
-@pytest.mark.parametrize("fusion", ["early", "late", "gated"])
+@pytest.mark.parametrize("fusion", ["early", "late", "gated", "audio", "video"])
 @pytest.mark.parametrize("method", METHODS)
 def test_every_combination_learns(fusion, method):
     d = synthetic()

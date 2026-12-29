@@ -1,0 +1,34 @@
+{
+  "fusion": "audio",
+  "method": "coral",
+  "protocol": "speaker",
+  "macro_f1_mean": 0.44084277750909884,
+  "macro_f1_std": 0.001898323068581272,
+  "uar_mean": 0.4470046427620996,
+  "uar_std": 0.0021214024376866388,
+  "modality_dropout": 0.0,
+  "n_test": 7442,
+  "seeds": 5,
+  "chosen": [
+    {
+      "lr": 0.0003,
+      "strength": 10.0
+    },
+    {
+      "lr": 0.001,
+      "strength": 0.1
+    },
+    {
+      "lr": 0.001,
+      "strength": 0.1
+    },
+    {
+      "lr": 0.001,
+      "strength": 0.1
+    },
+    {
+      "lr": 0.001,
+      "strength": 0.1
+    }
+  ]
+}

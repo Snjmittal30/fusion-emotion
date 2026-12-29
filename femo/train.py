@@ -74,20 +74,21 @@ def fit(data, domains, split, fusion, method, seed=0, lr=1e-3, strength=1.0,
             def ce(target):
                 return sum(w * F.cross_entropy(out[k], target, reduction="none")
                            for k, w in [("logits", 1.0), ("logits_a", alpha),
-                                        ("logits_v", alpha)])
+                                        ("logits_v", alpha)] if k in out)
 
             per = ce(yi)
             if method == "mixup":
                 per = lam * per + (1 - lam) * ce(yi[j])
             loss = dro(per, di) if dro else per.mean()
             if method == "coral":
-                loss = loss + strength * (class_coral(out["h_a"], yi, di)
-                                          + class_coral(out["h_v"], yi, di))
+                loss = loss + strength * sum(class_coral(out[k], yi, di)
+                                             for k in ("h_a", "h_v") if k in out)
             if critics is not None:
                 ramp = 2 / (1 + np.exp(-10 * epoch / epochs)) - 1
                 for critic, key in zip(critics, ["h_a", "h_v"]):
-                    loss = loss + F.cross_entropy(
-                        critic(out[key], ramp * strength), di)
+                    if key in out:
+                        loss = loss + F.cross_entropy(
+                            critic(out[key], ramp * strength), di)
             opt.zero_grad()
             loss.backward()
             opt.step()

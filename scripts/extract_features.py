@@ -1,6 +1,7 @@
 """Write one .npz of clip descriptors for a corpus."""
 import argparse
 import sys
+from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
@@ -24,13 +25,36 @@ def pairs(root, corpus):
                 yield (wav, videos[wav.stem[3:]], *parsed)
 
 
+def audio_only(job):
+    wav, speaker, label = job
+    try:
+        return wav.stem, features.audio_stats(features.load_audio(wav)), label, speaker
+    except Exception as exc:
+        return f"{wav.name}: {exc}"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True, type=Path)
     ap.add_argument("--corpus", choices=["crema", "ravdess"], required=True)
     ap.add_argument("--audio", choices=["stats", "wav2vec"], default="stats")
     ap.add_argument("--out", required=True, type=Path)
+    ap.add_argument("--audio-only", action="store_true",
+                    help="276-d statistics only; needs no pretrained weights")
     args = ap.parse_args()
+
+    if args.audio_only:
+        jobs = [(w, s, l) for w, _, s, l in pairs(args.root, args.corpus)]
+        with Pool(2) as pool:
+            out = pool.map(audio_only, jobs, chunksize=8)
+        ids, a, y, s = zip(*[r for r in out if not isinstance(r, str)])
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(args.out, ids=np.array(ids), audio=np.stack(a),
+                            video=np.zeros((len(ids), 1), np.float32),
+                            y=np.array(y), speaker=np.array(s))
+        print(f"{len(ids)} clips, skipped {len(jobs) - len(ids)}")
+        print("\n".join(r for r in out if isinstance(r, str)))
+        return
 
     video = features.VideoEncoder()
     audio = features.Wav2Vec() if args.audio == "wav2vec" else features.audio_stats
