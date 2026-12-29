@@ -32,6 +32,7 @@ def main():
     ap.add_argument("--methods", nargs="+", default=METHODS)
     ap.add_argument("--seeds", type=int, default=5)
     ap.add_argument("--epochs", type=int, default=60)
+    ap.add_argument("--modality-dropout", type=float, default=0.0)
     ap.add_argument("--out", default="results/speaker", type=Path)
     args = ap.parse_args()
 
@@ -59,14 +60,16 @@ def main():
             trials = []
             for cfg in grid(method):  # selection uses validation speakers only
                 score, pred, _ = fit(src, domains, split, fusion, method,
-                                     seed=0, epochs=args.epochs, **cfg)
+                                     seed=0, epochs=args.epochs,
+                                     modality_dropout=args.modality_dropout, **cfg)
                 trials.append((score, cfg, pred))
             _, cfg, first = max(trials, key=lambda t: t[0])
             chosen.append(cfg)
             preds[0].append(first)
             for seed in range(1, args.seeds):
                 preds[seed].append(fit(src, domains, split, fusion, method, seed=seed,
-                                       epochs=args.epochs, **cfg)[1])
+                                       epochs=args.epochs,
+                                       modality_dropout=args.modality_dropout, **cfg)[1])
         preds = np.array([np.concatenate(p) for p in preds])
         f1 = [macro_f1(y, p) for p in preds]
         rec = [uar(y, p) for p in preds]
@@ -76,7 +79,7 @@ def main():
             "fusion": fusion, "method": method, "protocol": args.protocol,
             "macro_f1_mean": float(np.mean(f1)), "macro_f1_std": float(np.std(f1)),
             "uar_mean": float(np.mean(rec)), "uar_std": float(np.std(rec)),
-            "n_test": int(len(y)), "seeds": args.seeds, "chosen": chosen}, indent=2))
+            "modality_dropout": args.modality_dropout, "n_test": int(len(y)), "seeds": args.seeds, "chosen": chosen}, indent=2))
         print(f"{name}: macro-F1 {np.mean(f1):.4f} +/- {np.std(f1):.4f}", flush=True)
 
 
