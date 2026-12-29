@@ -1,0 +1,34 @@
+{
+  "fusion": "gated",
+  "method": "groupdro",
+  "protocol": "speaker",
+  "macro_f1_mean": 0.584311192920713,
+  "macro_f1_std": 0.005805339135918939,
+  "uar_mean": 0.5870961468910769,
+  "uar_std": 0.005706360330166084,
+  "modality_dropout": 0.0,
+  "n_test": 7442,
+  "seeds": 5,
+  "chosen": [
+    {
+      "lr": 0.0003,
+      "strength": 10.0
+    },
+    {
+      "lr": 0.001,
+      "strength": 1.0
+    },
+    {
+      "lr": 0.0003,
+      "strength": 1.0
+    },
+    {
+      "lr": 0.001,
+      "strength": 10.0
+    },
+    {
+      "lr": 0.0003,
+      "strength": 1.0
+    }
+  ]
+}

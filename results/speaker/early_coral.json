@@ -1,0 +1,34 @@
+{
+  "fusion": "early",
+  "method": "coral",
+  "protocol": "speaker",
+  "macro_f1_mean": 0.587628351971721,
+  "macro_f1_std": 0.004227875490990874,
+  "uar_mean": 0.5904216703086401,
+  "uar_std": 0.003944607572680014,
+  "modality_dropout": 0.0,
+  "n_test": 7442,
+  "seeds": 5,
+  "chosen": [
+    {
+      "lr": 0.0003,
+      "strength": 1.0
+    },
+    {
+      "lr": 0.0003,
+      "strength": 0.1
+    },
+    {
+      "lr": 0.001,
+      "strength": 0.1
+    },
+    {
+      "lr": 0.001,
+      "strength": 1.0
+    },
+    {
+      "lr": 0.001,
+      "strength": 0.1
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 
 from femo import data
-from femo.metrics import paired_bootstrap
+from femo.metrics import macro_f1, paired_bootstrap
 from femo.train import METHODS, fit, standardise
 
 
@@ -58,3 +58,12 @@ def test_bootstrap_of_identical_predictions_is_zero():
     d = synthetic()
     p = d["y"][None, :]
     assert paired_bootstrap(d["y"], p, p, d["speaker"], n=50) == (0, 0, 0)
+
+
+def test_bootstrap_point_estimate_matches_sklearn():
+    d = synthetic()
+    rng = np.random.default_rng(1)
+    a, b = rng.integers(6, size=(2, 2, len(d["y"])))
+    got = paired_bootstrap(d["y"], a, b, d["speaker"], n=20)[0]
+    want = np.mean([macro_f1(d["y"], i) - macro_f1(d["y"], j) for i, j in zip(a, b)])
+    assert got == pytest.approx(want)

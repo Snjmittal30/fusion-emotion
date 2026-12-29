@@ -1,0 +1,34 @@
+{
+  "fusion": "gated",
+  "method": "mixup",
+  "protocol": "speaker",
+  "macro_f1_mean": 0.5833060569909334,
+  "macro_f1_std": 0.0048256912967235095,
+  "uar_mean": 0.5859725275295309,
+  "uar_std": 0.005020997452482613,
+  "modality_dropout": 0.0,
+  "n_test": 7442,
+  "seeds": 5,
+  "chosen": [
+    {
+      "lr": 0.0003,
+      "strength": 1.0
+    },
+    {
+      "lr": 0.001,
+      "strength": 1.0
+    },
+    {
+      "lr": 0.001,
+      "strength": 10.0
+    },
+    {
+      "lr": 0.001,
+      "strength": 0.1
+    },
+    {
+      "lr": 0.0003,
+      "strength": 1.0
+    }
+  ]
+}

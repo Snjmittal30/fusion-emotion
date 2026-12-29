@@ -1,0 +1,34 @@
+{
+  "fusion": "video",
+  "method": "groupdro",
+  "protocol": "speaker",
+  "macro_f1_mean": 0.5111021250568311,
+  "macro_f1_std": 0.0026635719491678186,
+  "uar_mean": 0.5161477065701008,
+  "uar_std": 0.002916343339743557,
+  "modality_dropout": 0.0,
+  "n_test": 7442,
+  "seeds": 5,
+  "chosen": [
+    {
+      "lr": 0.0003,
+      "strength": 10.0
+    },
+    {
+      "lr": 0.0003,
+      "strength": 1.0
+    },
+    {
+      "lr": 0.0003,
+      "strength": 1.0
+    },
+    {
+      "lr": 0.001,
+      "strength": 10.0
+    },
+    {
+      "lr": 0.0003,
+      "strength": 0.1
+    }
+  ]
+}
